@@ -2544,5 +2544,15 @@ $(document).ready(function ()  {
   })();
 </script>
 
+<style>/* margenes-tree2go */
+/* Márgenes y proporciones como en tree2go */
+@media (min-width: 992px) {
+  div.main-container { max-width: 1628px; margin: 0 auto; }
+  div.main-container > .row { margin-left: 0; margin-right: 0; }
+  .row > .col-md-3 { width: 280px; padding: 0; }
+  .toc-content.col-md-9 { width: calc(100% - 280px); max-width: 1300px; float: left; }
+  #TOC.tocify { left: max(24px, calc((100% - 1628px) / 2 + 24px)); }
+}
+</style>
 </body>
 </html>
