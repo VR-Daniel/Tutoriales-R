@@ -3305,39 +3305,57 @@ razón [<a href="#ec33">Ec. 33</a>], y no como el promedio de los índices
 de disimilitud entre pares de comunidades</p>
 </div>
 </div>
-<p>La formulación aditiva se utiliza principalmente en el contexto de
-los índices de diversidad tradicionales, mientras que la formulación
-multiplicativa se asocia con los números de Hill (números efectivos de
-especies). Esta asociación tiene una razón matemática: cuando la
-diversidad se expresa como número efectivo de especies, la partición
-coherente es la multiplicativa. Además, la <em>β</em> resultante tiene
-una interpretación intuitiva: indica cuántas comunidades completamente
-distintas (sin especies en común) equivaldrían a la diversidad del
-conjunto (Jost, 2007). La partición aditiva surgió mucho después que la
-multiplicativa (Lande, 1996). Sin embargo, cuando se aplica a índices
-como el de Gini-Simpson, sus componentes <em>α</em> y <em>β</em> son
-matemáticamente dependientes, es decir, el valor que puede tomar
-<em>β</em> está limitado por el de <em>α</em>. Esto puede generar
-patrones espurios que no reflejan procesos ecológicos reales, sino
-artefactos derivados de la forma en que se calcula la diversidad (Jost,
-2007; Baselga, 2010a). Esto ocurre porque, en la partición aditiva,
-<em>β</em> se obtiene como una diferencia (<em>γ</em> – <em>α</em>), y
-cuando la diversidad se mide con índices acotados (como el de
-Gini-Simpson, cuyo máximo es uno), el valor de <em>β</em> queda limitado
-por el de <em>α</em>. Por ejemplo, dos comunidades muy diversas, cada
-una con 100 especies igualmente abundantes y sin ninguna especie en
-común, tendrían una <em>α</em> de 0.99 y una <em>γ</em> de 0.995, es
-decir, una <em>β</em> aditiva de apenas 0.005. En cambio, dos
-comunidades con solo dos especies, ambas compartidas pero con
-abundancias invertidas (90:10 y 10:90), tendrían una <em>α</em> de 0.18
-y una <em>γ</em> de 0.50, es decir, una <em>β</em> de 0.32 (Jost, 2007).
-Así, comunidades que comparten todas sus especies parecerían más
-diferentes entre sí que comunidades que no comparten ninguna, lo cual no
-tiene sentido ecológico. Por el contrario, la partición multiplicativa,
-aplicada a números de Hill, garantiza la independencia matemática entre
-<em>α</em> y <em>β (</em>Jost, 2007; Chao et al., 2012<em>),</em> lo que
-permite interpretar los patrones observados como resultado de
-diferencias biológicas reales entre comunidades.</p>
+<p>Para calcular estos componentes, la diversidad gamma (<em>γ</em>) se
+obtiene juntando todas las comunidades en una sola, de modo que cada
+especie se cuenta una única vez, mientras que la diversidad alfa
+(<em>α</em>) se obtiene a partir de cada comunidad por separado. En el
+caso de la riqueza, gamma (<em>γ</em>) es el número total de especies
+distintas del conjunto y alfa (<em>α</em>), el promedio de la riqueza de
+las comunidades. Por ejemplo, si dos comunidades tienen 10 especies cada
+una y comparten cuatro, γ = 16 y α = 10.</p>
+<p>La formulación aditiva se utiliza principalmente con los índices de
+diversidad tradicionales, mientras que la multiplicativa se asocia con
+los números de Hill. Esto último se deriva de la propiedad de
+duplicación: cuando la diversidad se expresa como número efectivo de
+especies, si combinamos <em>N</em> comunidades igual de diversas y sin
+especies en común, la diversidad del conjunto es exactamente <em>N</em>
+veces la de cada comunidad. Por ello, la diferenciación entre
+comunidades se obtiene como la razón (<em>γ</em> / <em>α</em>), donde β
+indica a cuántas comunidades completamente distintas equivale el
+conjunto (Jost, 2007), con valores entre uno (todas las comunidades
+tienen la misma composición) y <em>N</em> (ninguna especie compartida).
+En el ejemplo anterior, <em>β</em> = 16/10 = 1.6, un valor intermedio
+entre uno (si compartieran todas sus especies) y dos (si no compartieran
+ninguna). Si en cambio usáramos la diferencia (<em>γ</em> − <em>α</em>),
+el resultado dependería de <em>α</em>: dos comunidades de 10 especies
+cada una y sin especies en común darían una <em>β</em> de 10 (<em>α</em>
+= 10, <em>γ</em> = 20), pero de 100 si cada una tuviera 100 especies
+(<em>α</em> = 100, <em>γ</em> = 200), aunque en ambos casos estén igual
+de diferenciadas. Con la <em>β</em> multiplicativa, en ambos casos la
+diferenciación sería de dos. En la práctica, esta partición permite
+responder una pregunta que los índices calculados por pares no responden
+directamente: si la diversidad de una región se debe a que cada
+comunidad es muy diversa (<em>α</em> alta) o a que las comunidades
+difieren entre sí (<em>β</em> alta).</p>
+<p>Como vimos, en la partición aditiva (Lande, 1996) el valor de
+<em>β</em> depende del de <em>α</em>, de modo que ambos componentes no
+son matemáticamente independientes (Jost, 2007; Baselga, 2010a). Esto se
+agrava cuando se aplica a índices acotados como el de Gini-Simpson, cuyo
+valor máximo es uno, ya que <em>β</em> queda además limitada por
+<em>α</em>. Por ejemplo, dos comunidades muy diversas, cada una con 100
+especies igualmente abundantes y sin ninguna especie en común, tendrían
+una <em>α</em> de 0.99 y una <em>γ</em> de 0.995, es decir, una
+<em>β</em> aditiva de apenas 0.005. En cambio, dos comunidades con solo
+dos especies, ambas compartidas pero con abundancias invertidas (90:10 y
+10:90), tendrían una <em>α</em> de 0.18 y una <em>γ</em> de 0.50, es
+decir, una <em>β</em> de 0.32 (Jost, 2007). Así, comunidades que
+comparten todas sus especies parecerían más diferentes entre sí que
+comunidades que no comparten ninguna, lo cual no tiene sentido ecológico
+y puede generar patrones espurios. Por el contrario, la partición
+multiplicativa aplicada a números de Hill garantiza la independencia
+matemática entre <em>α</em> y <em>β</em> (Jost, 2007; Chao et al.,
+2012), lo que permite interpretar los patrones observados como resultado
+de diferencias biológicas reales entre comunidades.</p>
 </div>
 <div id="consideraciones-finales" class="section level2">
 <h2>11. Consideraciones finales</h2>
